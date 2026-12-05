@@ -1,7 +1,9 @@
 {
   "title": "NestJS で作る REST API ハンズオン",
   "description": "OpenAPI で設計してから NestJS と SQLite でメモの REST API を実装し、NestJS の形に整理する。Node.js と VS Code だけで進める",
-  "category": "backend",
+  "category": "system",
+  "level": 3,
+  "audience": "TypeScript が書けて、API をきちんと設計して作りたい人",
   "tags": [],
   "publishedAt": "2026-11-18",
   "visibility": "public",
