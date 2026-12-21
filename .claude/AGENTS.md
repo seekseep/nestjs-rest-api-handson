@@ -6,6 +6,7 @@
 B「Cognito で認証と認可」は seekseep/nestjs-cognito-auth-handson、C「テスト」は seekseep/nestjs-testing-handson。
 どれも他を前提にしない）。
 handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/` ＋ GitHub Pages）を使っている。
+サイトの部品と、`sections/` をページにする処理は、パッケージ [handson-kit](https://github.com/seekseep/handson-kit) にある。
 全体の計画と方針の正本は GitHub のイシュー #1。
 
 ## 用語：章（セクション）と節（レクチャー）
@@ -51,7 +52,7 @@ sections/<sec>/<lec>/
 ## 本文の書き方（センチネル）
 
 - コードの変更は `::diff{file="api/src/main.ts"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
-  （`site/scripts/libs/project-diff.mjs`）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
+  （handson-kit がする）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
   - `::diff[どこを書き換えるか]{file="..."}` で説明を付けられる
   - `::diff` は先頭に「`api/src/main.ts` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
     この節で消したなら「削除する」。漢字で書く）。見出しの深さは直前の見出しより 1 つ深い。
@@ -70,7 +71,7 @@ sections/<sec>/<lec>/
   - Windows は PowerShell 7 の手順を書く（WSL は使わない）。bash のコマンドで PowerShell では動かないもの（`\` の改行・`/dev/null`・`export`・`rm -rf`・`VAR=値 コマンド` など）は、`::::macos-linux` と `::::windows` に分ける
   - 選んだ OS は localStorage（キー `handson-os`）に残り、ナビゲーションバーの選択欄と `::platform-choice`（01-01 に置いている）で変える
   - パネルの中に見出し（`##`・`###`）は書かない（目次に残って、隠れた所を指してしまう）
-  - 実装は site/src/plugins/remark-platform.mjs・site/src/scripts/platform-client.js・site/src/styles/platform.css・site/src/components/ThemeSelect.astro（Cognito + Entra ID のハンズオンから移したもの）
+  - 選択肢の説明は `site/astro.config.mjs` の `os` に書く
 - 「次へ」の見出しやリンクは書かない（Starlight の前へ／次へと重複するため）
 
 ## 本文の分量
@@ -95,7 +96,7 @@ sections/<sec>/<lec>/
 ```sh
 cd site
 pnpm install
-pnpm run dev      # http://localhost:4321（predev で previews / sync / downloads が走る）
+pnpm run dev      # http://localhost:4321（sections/ の変更もすぐ出る）
 pnpm run build    # 本番ビルド
 ```
 
@@ -106,9 +107,9 @@ pnpm run build    # 本番ビルド
 
 ## サイトへの公開ルール
 
-- frontmatter に `docs: true` を持つマークダウンだけが `site/scripts/sync-lectures.mjs` に拾われる
+- frontmatter に `docs: true` を持つマークダウンだけがサイトに載る
 - 文章は必ず `sections/` 側に書く。`site/src/content/docs/` は自動生成なので直接編集しない
-- 相対リンクは sync スクリプトが自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
+- 相対リンクは handson-kit が自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
   画像 → GitHub raw、`./project.zip` → その節の ZIP、`./start.zip` → 前の節の ZIP）
 
 ## 進め方（このリポジトリ）
